@@ -143,7 +143,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The SMU-NLP wordmark only, wide Archivo; clamp(3.25rem, 18.5cqi, 7.5rem) sized by its own column (size container), one line."
+        "purpose": "The SMU-NLP wordmark only, wide Archivo; clamp(2.5rem, 15.3cqi, 7.5rem), or min(18.5cqi, 7.5rem) from 1380px, sized by its own column (size container), one line; steps in 1.09em below 1380px to make room for the logo."
       },
       "headline": {
         "displayName": "Headline",
@@ -290,15 +290,15 @@
     ],
     "breakpoints": [
       {
-        "name": "xl-up (logo mark reach)",
-        "value": "1200px"
+        "name": "logo hangs in the gutter, wordmark on the content edge",
+        "value": "1380px"
       },
       {
-        "name": "lg-down (research 2 columns)",
+        "name": "lg-down (hero stacks, research 2 columns)",
         "value": "991.98px"
       },
       {
-        "name": "md-down (hero, contact, professor stack; logo 196x44)",
+        "name": "md-down (contact, professor stack; logo 196x44)",
         "value": "767.98px"
       },
       {
@@ -399,7 +399,7 @@
   ],
   "narrative": {
     "northStar": "The Station Sign",
-    "overview": "The site reads like a sign for a research lab. The lab's name stands at signage scale on a white ground, with the lab's speech-bubble logo printed faintly behind its first letters, and a full-bleed ink band beneath it names the lab and the university. Navy does all the work: deep ink for text, fills and rules, royal navy for links and actions, and a light sky navy for hover marks. Nothing appears that a sign would not carry: no gradients, no glows, no elevation, and no photography outside the Members page.\n\nDensity is calm and puts wayfinding first. Wide Archivo headings, generous section spacing and hairline-ruled lists hold real papers, venues and dates. The research areas are six plain boxes: five named areas on a wash fill and an ink sixth that says the lab works across the whole of NLP. They list no papers, so they never go stale. The one device kept from the transit sign is the track: inner-page titles and publication years sit on a 3px ink rule that ends in a hollow terminus dot. Inner pages reuse the same parts: the text nav, a title on a track, and lists ruled in mist.\n\nThe system rejects the template academic homepage (bio paragraph, news table, publication dump) and the startup AI hero (gradient mesh, glowing network). Motion is one entrance on load, then the research boxes settle into place as they scroll into view; with reduced motion, the visitor sees the finished sign.",
+    "overview": "The site reads like a sign for a research lab. The lab's name stands at signage scale on a white ground, with the lab's speech-bubble logo printed faintly just left of its first letter, and a full-bleed ink band beneath it names the lab and the university. Navy does all the work: deep ink for text, fills and rules, royal navy for links and actions, and a light sky navy for hover marks. Nothing appears that a sign would not carry: no gradients, no glows, no elevation, and no photography outside the Members page.\n\nDensity is calm and puts wayfinding first. Wide Archivo headings, generous section spacing and hairline-ruled lists hold real papers, venues and dates. The research areas are six plain boxes: five named areas on a wash fill and an ink sixth that says the lab works across the whole of NLP. They list no papers, so they never go stale. The one device kept from the transit sign is the track: inner-page titles and publication years sit on a 3px ink rule that ends in a hollow terminus dot. Inner pages reuse the same parts: the text nav, a title on a track, and lists ruled in mist.\n\nThe system rejects the template academic homepage (bio paragraph, news table, publication dump) and the startup AI hero (gradient mesh, glowing network). Motion is one entrance on load, then the research boxes settle into place as they scroll into view; with reduced motion, the visitor sees the finished sign.",
     "keyCharacteristics": [
       "White ground and a navy-only palette; the two ink bands and the sixth research box are the only dark surfaces.",
       "Three voices from two families: wide Archivo signs, DM Sans reads, and Archivo at normal or condensed width files short codes.",

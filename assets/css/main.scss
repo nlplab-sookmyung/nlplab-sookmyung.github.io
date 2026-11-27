@@ -733,14 +733,18 @@ div.publications h2.bibliography::after {
   container-type: inline-size;
 }
 
+/* The logo's outline reaches 1.09em left of the S (see ::before). Below
+   1380px the page gutter cannot hold it, so the wordmark steps in by that
+   much and the outline lines up with the content edge instead; the font
+   size shrinks to keep logo + wordmark inside the column. */
 .lab-wordmark {
   position: relative;
   isolation: isolate;
   width: fit-content;
-  margin: 0;
+  margin: 0 0 0 1.09em;
   font-family: var(--font-display);
   font-stretch: var(--display-wdth);
-  font-size: clamp(3.25rem, 18.5cqi, 7.5rem);
+  font-size: clamp(2.5rem, 15.3cqi, 7.5rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.035em;
@@ -748,15 +752,16 @@ div.publications h2.bibliography::after {
   white-space: nowrap;
 }
 
-/* the lab logo, faint, tucked behind the left of the wordmark. The SVG is a
-   navy outline, so it is used as a mask and painted in navy. */
+/* the lab logo, faint, centred a quarter em left of the S so it sits beside
+   the letters rather than under them. The SVG is a navy outline, so it is
+   used as a mask and painted in navy. Its outline starts 52/512 of the way
+   into the box, which puts it 1.09em left of the S. */
 .lab-wordmark::before {
   content: "";
   position: absolute;
   z-index: -1;
   top: 50%;
-  /* reach past the S only as far as the page gutter allows */
-  left: max(-0.3em, -12px);
+  left: -1.3em;
   width: 2.1em;
   height: 2.1em;
   transform: translateY(-48%);
@@ -769,6 +774,12 @@ div.publications h2.bibliography::after {
 
 .lab-wordmark .lab-char {
   display: inline-block;
+}
+
+/* phrases kept whole, so lines break between them and never inside one */
+.lab-keep {
+  white-space: nowrap;
+  color: inherit;
 }
 
 .lab-intro p {
@@ -1049,29 +1060,36 @@ div.publications h2.bibliography::after {
 
 /* ---- Responsive ------------------------------------------------------------ */
 
-@media (min-width: 1200px) {
-  .lab-wordmark::before {
-    left: -0.3em;
+@media (min-width: 1380px) {
+  .lab-wordmark {
+    margin-left: 0;
+    font-size: min(18.5cqi, 7.5rem);
   }
 }
 
 @media (max-width: 991.98px) {
-  .lab-areas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 767.98px) {
+  /* side by side, the wordmark would be squeezed to a third of the page */
   .lab-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem;
     padding: 4rem 0 2.5rem;
   }
 
+  /* room for the logo's tail, which hangs half an em below the letters */
+  .lab-wordmark {
+    margin-bottom: 0.4em;
+  }
+
   .lab-intro p {
     max-width: 36rem;
   }
 
+  .lab-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
   .lab-contact {
     grid-template-columns: minmax(0, 1fr);
   }

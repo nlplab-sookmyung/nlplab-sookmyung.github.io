@@ -14,7 +14,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, SUIT, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(3.25rem, 18.5cqi, 7.5rem)"
+    fontSize: "clamp(2.5rem, 15.3cqi, 7.5rem)"
     fontWeight: 800
     lineHeight: 0.9
     letterSpacing: "-0.035em"
@@ -255,7 +255,7 @@ components:
 
 **Creative North Star: "The Station Sign"**
 
-The site reads like a sign for a research lab. The lab's name stands at signage scale on a white ground, with the lab's speech-bubble logo printed faintly behind its first letters, and a full-bleed ink band beneath it names the lab and the university. Navy does all the work: deep ink for text, fills and rules, royal navy for links and actions, and a light sky navy for hover marks. Nothing appears that a sign would not carry: no gradients, no glows, no elevation, and no photography outside the Members page.
+The site reads like a sign for a research lab. The lab's name stands at signage scale on a white ground, with the lab's speech-bubble logo printed faintly just left of its first letter, and a full-bleed ink band beneath it names the lab and the university. Navy does all the work: deep ink for text, fills and rules, royal navy for links and actions, and a light sky navy for hover marks. Nothing appears that a sign would not carry: no gradients, no glows, no elevation, and no photography outside the Members page.
 
 Density is calm and puts wayfinding first. Wide Archivo headings, generous section spacing and hairline-ruled lists hold real papers, venues and dates. The research areas are six plain boxes: five named areas on a wash fill and an ink sixth that says the lab works across the whole of NLP. They list no papers, so they never go stale. The one device kept from the transit sign is the track: inner-page titles and publication years sit on a 3px ink rule that ends in a hollow terminus dot. Inner pages reuse the same parts: the text nav, a title on a track, and lists ruled in mist.
 
@@ -315,7 +315,7 @@ Two one-off navies in the build are not tokens: a brighter royal (#2a52b0) fills
 
 ### Hierarchy
 
-- **Display** (800, fluid from 3.25rem to 7.5rem, 0.9, -0.035em): the SMU-NLP wordmark only, kept on one line. It is sized by the width of its own column (18.5 container-inline units), not by the viewport.
+- **Display** (800, fluid from 2.5rem to 7.5rem, 0.9, -0.035em): the SMU-NLP wordmark only, kept on one line. It is sized by the width of its own column, not by the viewport: 18.5 container-inline units from 1380px up, and 15.3 below, where the wordmark steps in to make room for the logo.
 - **Headline** (800, fluid from 2.5rem to 3.75rem, 1, -0.03em): inner-page titles set on their track.
 - **Headline Contact** (800, fluid from 2.5rem to 4.5rem, 0.95, -0.035em): the home page's closing "Contact us" only.
 - **Headline Section** (800, fluid from 2rem to 2.75rem, 1.05, -0.03em): home section heads, "What we work on" and "Latest news".
@@ -356,7 +356,7 @@ Korean glyphs never fall back to the system Gothic. Every stack names **SUIT** (
 
 Content sits in a single column up to 1100px wide (the gem's Bootstrap container with 15px gutters) on white. The fixed nav is 84px tall and the body is padded to clear it. Anchor scrolling clears the nav by a further 1rem.
 
-The home page runs in sequence. It opens with a two-column sign: the wordmark column, then an intro column of up to 24rem, with a 4rem gap and the two columns centred on each other vertically, so the wordmark sits mid-height beside the intro. The wordmark column is a size container, so the wordmark scales with its column rather than the window. The full-bleed ink band comes next, followed by sections spaced at a fluid 4.5rem to 7rem. The research section opens closer, at 3.5rem to 4.5rem. Section heads sit 2rem above their content: the research head stacks its headline over a 34rem introduction, and the news head puts its headline and an arrow link on one baseline. The home page shows the five latest news items, then closes on the contact band.
+The home page runs in sequence. From 992px up it opens with a two-column sign: the wordmark column, then an intro column of up to 24rem, with a 4rem gap and the two columns centred on each other vertically, so the wordmark sits mid-height beside the intro. The wordmark column is a size container, so the wordmark scales with its column rather than the window. The full-bleed ink band comes next, followed by sections spaced at a fluid 4.5rem to 7rem. The research section opens closer, at 3.5rem to 4.5rem. Section heads sit 2rem above their content: the research head stacks its headline over a 34rem introduction, and the news head puts its headline and an arrow link on one baseline. The home page shows the five latest news items, then closes on the contact band.
 
 Research areas fill a three-column grid with a 1rem gap. Each box is at least 17rem tall with fluid padding from 1.5rem to 2rem. The title sits at the top, and the summary and detail are pushed to the bottom, so the text in a row of boxes ends on one line.
 
@@ -366,10 +366,12 @@ The Members page stacks its groups at a fluid 4rem to 6rem, each under a group t
 
 Responsive behaviour:
 
-- From 1200px up, the faint logo behind the wordmark reaches its full distance to the left.
-- Below 992px, the research grid drops to two columns.
+- From 1380px up, the faint logo hangs into the page gutter and the S sits on the content edge. Below 1380px the gutter is too narrow, so the wordmark steps in 1.09em and the logo's outline sits on the content edge instead.
+- Below 992px:
+  - The sign stacks to one column, the intro is capped at 36rem, and the wordmark keeps 0.4em below it for the logo's tail.
+  - The research grid drops to two columns.
 - Below 768px:
-  - The sign and the contact band collapse to one column, and the intro is capped at 36rem.
+  - The contact band collapses to one column.
   - The logo in the nav shrinks to 196 by 44px.
   - The professor's portrait moves above the details, still capped at 17rem.
 - From 576px to 767px, nav labels tighten so all four fit beside the logo.
@@ -437,7 +439,8 @@ Tracks are straight horizontal rules, 3px and ink. They run under inner-page tit
 ### Hero Sign (signature)
 
 - The SMU-NLP wordmark is set in Display inside its own size container, so it fills its column at every width and stays on one line.
-- The lab's speech-bubble logo (`assets/img/icon/smu_nlp_icon_only.svg`) sits behind the left side of the wordmark. It is drawn as a mask painted royal navy at 0.11 opacity, 2.1em square and centred vertically on the letters. It reaches left by the smaller of 0.3em and 12px so it never passes the page gutter, and by the full 0.3em from 1200px up.
+- The lab's speech-bubble logo (`assets/img/icon/smu_nlp_icon_only.svg`) sits just left of the wordmark, its centre a quarter em left of the S, so the letters overlap only its right edge and never its snowflake. It is drawn as a mask painted royal navy at 0.11 opacity, 2.1em square and centred vertically on the letters. Its outline reaches 1.09em left of the S: from 1380px up that falls in the page gutter; below, the wordmark steps in by 1.09em so the outline sits on the content edge.
+- The intro and the contact text are built from phrases that never split (`.lab-keep`, nowrap), so lines break only between phrases at every width.
 - Beside the wordmark, the intro (Lead) sits above the Contact button.
 - The entrance runs once on load:
   - The letters rise 0.3em and settle out of an 8px blur, starting at 80ms and staggered by 35ms.

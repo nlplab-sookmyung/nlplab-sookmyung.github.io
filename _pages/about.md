@@ -26,7 +26,8 @@ announcements:
     <h1 class="lab-wordmark"><span class="sr-only">SMU-NLP</span><span aria-hidden="true"><span class="lab-char" style="--i: 0">S</span><span class="lab-char" style="--i: 1">M</span><span class="lab-char" style="--i: 2">U</span><span class="lab-char" style="--i: 3">-</span><span class="lab-char" style="--i: 4">N</span><span class="lab-char" style="--i: 5">L</span><span class="lab-char" style="--i: 6">P</span></span></h1>
   </div>
   <div class="lab-intro">
-    <p>We study how language models act as agents, retrieve information, and work across languages. Central to our work is designing benchmarks and evaluation methods to understand what these systems actually do well and where they still fall short.</p>
+    {%- comment -%} Each .lab-keep is a phrase that stays on one line (see main.scss). {%- endcomment %}
+    <p><span class="lab-keep">We study how</span> <span class="lab-keep">language models</span> <span class="lab-keep">act as agents,</span> <span class="lab-keep">retrieve information,</span> <span class="lab-keep">and work across languages.</span> <span class="lab-keep">Central to our work</span> <span class="lab-keep">is designing</span> <span class="lab-keep">benchmarks</span> <span class="lab-keep">and evaluation methods</span> <span class="lab-keep">to understand</span> <span class="lab-keep">what these systems</span> <span class="lab-keep">actually do well</span> <span class="lab-keep">and where they still fall short.</span></p>
     <a class="lab-exit" href="#contact"><span class="lab-exit__label">Contact us</span><span class="lab-exit__icon">{{ arrow_down }}</span></a>
   </div>
 </section>
@@ -67,7 +68,7 @@ announcements:
 <section class="lab-contact" id="contact" aria-labelledby="contact-heading">
   <h2 id="contact-heading">Contact us</h2>
   <div>
-    <p>For inquiries about joining the lab or collaborating with us, please reach out by email.</p>
+    <p><span class="lab-keep">For inquiries about</span> <span class="lab-keep">joining the lab</span> <span class="lab-keep">or collaborating with us,</span> <span class="lab-keep">please reach out by email.</span></p>
     <p class="lab-contact__mail">{{ lab_email }}</p>
   </div>
 </section>
