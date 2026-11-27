@@ -564,13 +564,6 @@ div.publications h2.bibliography::after {
   line-height: 1.55;
 }
 
-.publications ol.bibliography li .author > em {
-  border-bottom: none;
-  font-style: normal;
-  font-weight: 700;
-  color: var(--ink);
-}
-
 .publications ol.bibliography li .author a {
   color: inherit;
 }

@@ -353,8 +353,10 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Moon]
-  first_name: [Hyeonseok, H.]
+  # Left empty on purpose: this is a lab site, so no author is singled out
+  # (a name listed here is set in bold in every publication entry).
+  last_name: []
+  first_name: []
 
   style: apa
   locale: en

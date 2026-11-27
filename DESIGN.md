@@ -455,7 +455,7 @@ Tracks are straight horizontal rules, 3px and ink. They run under inner-page tit
 
 ### Publication Entry (signature)
 
-- Each entry reads top to bottom: the title in Title Small; the authors in Slate Text, with the lab member in roman 700 ink; then the venue line, led by its abbreviation badge and followed by the periodical in Meta Navy-Grey.
+- Each entry reads top to bottom: the title in Title Small; the authors in Slate Text, all set alike (it is a lab site, so no author is singled out); then the venue line, led by its abbreviation badge and followed by the periodical in Meta Navy-Grey.
 - A small script in `_pages/publications.md` links each title to the entry's HTML link, falling back to its DOI, opening in a new tab. A linked title carries a small up-right arrow mask in sky; on hover the title turns royal navy and underlines, and the arrow turns royal navy and nudges 2px up and to the right.
 - The script then folds the HTML and DOI buttons away, and a links row left empty collapses. Without the script, those buttons show as link chips under the entry. This is a script because the entry layout belongs to the gem and this repo's CI forbids a local `_layouts/` override.
 - An entry reached by a deep link sits on a Wash panel.
