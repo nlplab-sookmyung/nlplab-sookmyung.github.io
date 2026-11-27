@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://nlplab-sookmyung.github.io/sitemap.xml
+Sitemap: https://nlp.sookmyung.ac.kr/sitemap.xml
