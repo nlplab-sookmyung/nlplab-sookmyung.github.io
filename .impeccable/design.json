@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T05:18:56Z",
+  "title": "Design System: SMU-NLP",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Station Ink",
+        "canonical": "oklch(23.0% 0.074 263.9)",
+        "tonalRamp": [
+          "#050b19",
+          "#1a253b",
+          "#324260",
+          "#4d6188",
+          "#6d82ac",
+          "#93a5c9",
+          "#bacae8",
+          "#e7effe"
+        ]
+      },
+      "navy": {
+        "role": "secondary",
+        "displayName": "Royal Navy",
+        "canonical": "oklch(39.4% 0.138 264.1)",
+        "tonalRamp": [
+          "#010825",
+          "#0f224d",
+          "#243e7a",
+          "#3b5da9",
+          "#5b80cf",
+          "#83a4e8",
+          "#afc9ff",
+          "#e7efff"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Sky Line",
+        "canonical": "oklch(69.5% 0.096 264.5)",
+        "tonalRamp": [
+          "#040a1d",
+          "#162441",
+          "#2e4169",
+          "#486094",
+          "#6881b8",
+          "#8ea5d4",
+          "#b6c9f0",
+          "#e7effe"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(94.2% 0.015 264.5)",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252b",
+          "#3e424a",
+          "#5d616a",
+          "#7e828b",
+          "#a0a5ae",
+          "#c5c9d1",
+          "#ebeef5"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "oklch(97.3% 0.007 268.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#242529",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5aa",
+          "#c7c9ce",
+          "#eceef3"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Slate Text",
+        "canonical": "oklch(39.8% 0.066 265.7)",
+        "tonalRamp": [
+          "#060b18",
+          "#1c2439",
+          "#35415d",
+          "#516184",
+          "#7182a8",
+          "#96a5c6",
+          "#bdc9e4",
+          "#e7effe"
+        ]
+      },
+      "text-3": {
+        "role": "neutral",
+        "displayName": "Meta Navy-Grey",
+        "canonical": "oklch(49.7% 0.049 267.1)",
+        "tonalRamp": [
+          "#070b15",
+          "#1e2534",
+          "#394256",
+          "#56617b",
+          "#76829e",
+          "#9aa5bd",
+          "#c0c9dd",
+          "#e8eefe"
+        ]
+      },
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Haze",
+        "canonical": "oklch(83.0% 0.049 267.1)",
+        "tonalRamp": [
+          "#070b15",
+          "#1e2534",
+          "#394256",
+          "#56617b",
+          "#76829e",
+          "#9aa5bd",
+          "#c0c9dd",
+          "#e8eefe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The SMU-NLP wordmark only, wide Archivo; clamp(3.25rem, 18.5cqi, 7.5rem) sized by its own column (size container), one line."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Inner-page titles on their track."
+      },
+      "headline-contact": {
+        "displayName": "Headline Contact",
+        "purpose": "The home page's closing \"Contact us\" only."
+      },
+      "headline-section": {
+        "displayName": "Headline Section",
+        "purpose": "Home section heads: \"What we work on\", \"Latest news\"."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Members group titles. The professor's name runs at clamp(2rem, 3.6vw, 2.75rem), 1.1."
+      },
+      "title-area": {
+        "displayName": "Title Area",
+        "purpose": "Research box titles."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The sixth research box's one sentence, white on ink; the only display-set sentence."
+      },
+      "title-year": {
+        "displayName": "Title Year",
+        "purpose": "Year headings on the publication list, tabular figures."
+      },
+      "title-name": {
+        "displayName": "Title Name",
+        "purpose": "Student names on the Members grid; 1.0625rem under 480px."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Publication titles and the Contact button label."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Arrow links: All publications, All news."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero intro in Slate Text; 1rem below 576px."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Section intros (max 34rem), page descriptions, contact prompt."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and news items (full column width); at 500 in ink with 1.5 line height for research-box summaries."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Publication list, research-box details, Members roles, addresses and education."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Periodical text on each venue line."
+      },
+      "label-nav": {
+        "displayName": "Label Nav",
+        "purpose": "Nav links, uppercase; 700 for the current page; 0.8125rem / 0.03em at 576-767px; 1rem in the phone menu."
+      },
+      "label-band": {
+        "displayName": "Label Band",
+        "purpose": "Text inside the hero band; 0.875rem on phones."
+      },
+      "data-venue": {
+        "displayName": "Data Venue",
+        "purpose": "Venue abbreviation badge leading each venue line; condensed Archivo (font-stretch 87.5%)."
+      },
+      "data-date": {
+        "displayName": "Data Date",
+        "purpose": "News dates, uppercase, tabular figures, normal width."
+      },
+      "data-chip": {
+        "displayName": "Data Chip",
+        "purpose": "Publication link chips."
+      },
+      "data-pill": {
+        "displayName": "Data Pill",
+        "purpose": "Members pill links; 0.75rem on student cards."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for every transform: entrances, scroll settle, hover lifts, slides and zooms."
+      },
+      {
+        "name": "state-color",
+        "value": "0.2s ease",
+        "purpose": "Link, chip and pill colour, border and background changes."
+      },
+      {
+        "name": "state-fill",
+        "value": "0.25s ease",
+        "purpose": "Contact button background changes."
+      },
+      {
+        "name": "state-transform",
+        "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Contact button lift (-2px) and down-arrow slide (3px); arrow-link slide (3px); nav underline draw (scaleX 0 to 1 from the left)."
+      },
+      {
+        "name": "title-arrow",
+        "value": "0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Linked publication title arrow nudges translate(2px, -2px) on hover."
+      },
+      {
+        "name": "portrait-zoom",
+        "value": "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Student portrait scales to 1.035 inside its clipped frame on card hover."
+      },
+      {
+        "name": "entrance-rise",
+        "value": "lab-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; delay 80ms + i * 35ms",
+        "purpose": "Wordmark letters rise 0.3em out of an 8px blur."
+      },
+      {
+        "name": "entrance-mark",
+        "value": "lab-mark 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both",
+        "purpose": "The faint logo behind the wordmark fades in from opacity 0, scale 0.8, rotate -8deg."
+      },
+      {
+        "name": "entrance-wipe",
+        "value": "lab-wipe 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both",
+        "purpose": "Hero band wipes in from the left via clip-path. The whole entrance settles in about 1.7s."
+      },
+      {
+        "name": "scroll-settle",
+        "value": "transform 1s cubic-bezier(0.16, 1, 0.3, 1); delay col * 90ms",
+        "purpose": "Research boxes start at translateY(2rem) under html.lab-motion and settle to rest when they get .is-in (IntersectionObserver, threshold 0.15, rootMargin bottom -8%); staggered by column (0/90/180ms). Never hidden or faded."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: no-preference) gate",
+        "purpose": "Every entrance, scroll settle and smooth scroll lives inside the no-preference query; the script also exits under reduce, so everything renders at rest."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xl-up (logo mark reach)",
+        "value": "1200px"
+      },
+      {
+        "name": "lg-down (research 2 columns)",
+        "value": "991.98px"
+      },
+      {
+        "name": "md-down (hero, contact, professor stack; logo 196x44)",
+        "value": "767.98px"
+      },
+      {
+        "name": "sm-to-md (compact nav labels)",
+        "value": "576px-767.98px"
+      },
+      {
+        "name": "sm-down (phone menu, research 1 column, news stack)",
+        "value": "575.98px"
+      },
+      {
+        "name": "members-grid-2col (page-local)",
+        "value": "479.98px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Contact Button",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "Two-part ticket: ink label cell joined to a royal-navy arrow cell with a down arrow. Scrolls to the closing contact band.",
+      "html": "<a class=\"ds-btn-contact\" href=\"#contact\"><span class=\"ds-btn-contact__label\">Contact us</span><span class=\"ds-btn-contact__icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span></a>",
+      "css": ".ds-btn-contact { display: inline-flex; align-items: stretch; overflow: hidden; border-radius: 8px; background: var(--ink, #0a1a3f); color: #fff; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 1.0625rem; font-weight: 700; text-decoration: none; transition: background-color 0.25s ease, transform 0.35s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-contact__label { padding: 1rem 1.375rem; color: #fff; } .ds-btn-contact__icon { display: grid; place-items: center; padding: 0 1.05rem; background: var(--navy, #1e3f8f); color: #fff; transition: background-color 0.25s ease; } .ds-btn-contact svg { display: block; transition: transform 0.35s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-contact:hover { transform: translateY(-2px); } .ds-btn-contact:hover .ds-btn-contact__icon { background: #2a52b0; } .ds-btn-contact:hover svg { transform: translateY(3px); } .ds-btn-contact:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "button",
+      "refersTo": "link-arrow",
+      "description": "Tertiary action: wide Archivo royal-navy text plus the inline arrow; used for All publications / All news.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">All publications <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 0.9375rem; font-weight: 700; color: var(--navy, #1e3f8f); text-decoration: none; transition: color 0.2s ease; } .ds-link-arrow svg { display: block; flex: none; transition: transform 0.35s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-link-arrow:hover { color: var(--ink, #0a1a3f); } .ds-link-arrow:hover svg { transform: translateX(3px); } .ds-link-arrow:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Pill Link",
+      "kind": "chip",
+      "refersTo": "pill-link",
+      "description": "Members page labelled link: fully rounded pill, mist border, small mark plus text label; fills ink on hover.",
+      "html": "<ul class=\"ds-pills\"><li><a class=\"ds-pill-link\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg><span>Email</span></a></li><li><a class=\"ds-pill-link\" href=\"#\"><span>Google Scholar</span></a></li></ul>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; } .ds-pill-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border: 1.5px solid var(--mist, #e7ecf6); border-radius: 999px; background: #fff; color: var(--navy, #1e3f8f); font-family: var(--font-data, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .ds-pill-link svg { display: block; flex: none; } .ds-pill-link:hover { border-color: var(--ink, #0a1a3f); background: var(--ink, #0a1a3f); color: #fff; } .ds-pill-link:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Link Chip",
+      "kind": "button",
+      "refersTo": "chip-link",
+      "description": "Small Archivo chip for publication links left after the title takes HTML/DOI (PDF, code, slides); fills ink on hover.",
+      "html": "<div class=\"ds-chip-row\"><a class=\"ds-chip-link\" href=\"#\">PDF</a><a class=\"ds-chip-link\" href=\"#\">Code</a></div>",
+      "css": ".ds-chip-row { display: flex; gap: 0.35rem; } .ds-chip-link { display: inline-block; padding: 0.2rem 0.6rem; border: 1.5px solid var(--mist, #e7ecf6); border-radius: 6px; background: #fff; color: var(--navy, #1e3f8f); font-family: var(--font-data, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; } .ds-chip-link:hover { border-color: var(--ink, #0a1a3f); background: var(--ink, #0a1a3f); color: #fff; } .ds-chip-link:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Text Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Plain uppercase wide-Archivo links; 3px ink underline under the current page, 3px sky underline drawn in on hover.",
+      "html": "<nav class=\"ds-nav\"><ul><li class=\"is-active\"><a href=\"#\">About</a></li><li><a href=\"#\">Members</a></li><li><a href=\"#\">Publications</a></li><li><a href=\"#\">News</a></li></ul></nav>",
+      "css": ".ds-nav { background: #fff; border-bottom: 1px solid var(--mist, #e7ecf6); padding: 1rem; } .ds-nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; } .ds-nav a { position: relative; display: block; padding: 0.6rem 1rem; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; color: var(--ink, #0a1a3f); text-decoration: none; transition: color 0.2s ease; } .ds-nav a::after { content: \"\"; position: absolute; left: 1rem; right: 1rem; bottom: 0.1rem; height: 3px; background: var(--sky, #7f9cd9); transform: scaleX(0); transform-origin: left center; transition: transform 0.35s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav a:hover { color: var(--navy, #1e3f8f); } .ds-nav a:hover::after { transform: none; } .ds-nav li.is-active a { font-weight: 700; color: var(--ink, #0a1a3f); } .ds-nav li.is-active a::after { background: var(--ink, #0a1a3f); transform: none; } .ds-nav a:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Research Area Box",
+      "kind": "card",
+      "refersTo": "card-area",
+      "description": "Wash box, 16px corners: title at the top, summary and detail at the bottom. The ink sixth box carries the whole-of-NLP statement and a white arrow link. No hover state.",
+      "html": "<ul class=\"ds-areas\"><li class=\"ds-area\"><h3>Information Retrieval &amp; RAG</h3><p class=\"ds-area__summary\">Better retrieval models and retrieval-augmented generation (RAG).</p><p class=\"ds-area__detail\">We improve retrievers themselves, transfer them across languages, and put them to work in RAG.</p></li><li class=\"ds-area ds-area--more\"><p>Beyond these five, we work across the whole of natural language processing.</p><a class=\"ds-area__link\" href=\"#\">All publications <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></li></ul>",
+      "css": ".ds-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; } .ds-area { display: flex; flex-direction: column; min-height: 17rem; padding: 2rem; border-radius: 16px; background: var(--wash, #f4f6fb); } .ds-area h3 { margin: 0 0 1.5rem; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 1.625rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink, #0a1a3f); } .ds-area__summary { margin: auto 0 0.5rem; font-family: var(--font-text, \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif); font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--ink, #0a1a3f); } .ds-area__detail { margin: 0; font-family: var(--font-text, \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.9375rem; line-height: 1.6; color: var(--text-2, #36466b); } .ds-area--more { justify-content: space-between; background: var(--ink, #0a1a3f); } .ds-area--more p { margin: 0; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; color: #fff; } .ds-area__link { display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; margin-top: 2rem; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 0.9375rem; font-weight: 700; color: #fff; text-decoration: none; transition: color 0.2s ease; } .ds-area__link svg { display: block; transition: transform 0.35s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-area__link:hover { color: var(--on-ink-2, #b9c7e8); } .ds-area__link:hover svg { transform: translateX(3px); } .ds-area__link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Publication Entry",
+      "kind": "custom",
+      "refersTo": "badge-venue",
+      "description": "One column: linked title with a sky up-right arrow, authors, then the venue line led by its 4px-corner abbreviation badge (ink conference, royal navy journal).",
+      "html": "<div class=\"ds-pub\"><div class=\"ds-pub__title\"><a href=\"#\">Call for Rigor in Reporting Quality of Instruction Tuning Data</a></div><div class=\"ds-pub__author\"><em>Hyeonseok Moon</em>, Jaehyung Seo, and Heuiseok Lim</div><div class=\"ds-pub__venue\"><abbr class=\"ds-badge-venue\">ACL</abbr><span>Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics, Jul 2025</span></div><div class=\"ds-pub__venue\"><abbr class=\"ds-badge-venue ds-badge-venue--journal\">TKDD</abbr><span>ACM Transactions on Knowledge Discovery from Data</span></div></div>",
+      "css": ".ds-pub { display: grid; row-gap: 0.25rem; padding: 1.35rem 0; border-bottom: 1px solid var(--mist, #e7ecf6); font-family: var(--font-text, \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.9375rem; } .ds-pub__title { margin-bottom: 0.15rem; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink, #0a1a3f); } .ds-pub__title a { color: var(--ink, #0a1a3f); text-decoration: none; transition: color 0.2s ease; } .ds-pub__title a::after { content: \"\"; display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.35em; vertical-align: -0.05em; background-color: var(--sky, #7f9cd9); -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / contain no-repeat; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / contain no-repeat; transition: background-color 0.2s ease, transform 0.3s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-pub__title a:hover { color: var(--navy, #1e3f8f); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; } .ds-pub__title a:hover::after { background-color: var(--navy, #1e3f8f); transform: translate(2px, -2px); } .ds-pub__title a:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; } .ds-pub__author { color: var(--text-2, #36466b); line-height: 1.55; } .ds-pub__author em { font-style: normal; font-weight: 700; color: var(--ink, #0a1a3f); } .ds-pub__venue { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.625rem; align-items: start; font-size: 0.875rem; line-height: 1.5; color: var(--text-3, #56627f); } .ds-badge-venue { display: block; margin-top: 0.1rem; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--ink, #0a1a3f); color: #fff; font-family: var(--font-data, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-weight: 700; font-stretch: 87.5%; letter-spacing: 0.03em; line-height: 1.25; white-space: nowrap; text-align: center; text-decoration: none; cursor: default; } .ds-badge-venue--journal { background: var(--navy, #1e3f8f); }"
+    },
+    {
+      "name": "Track Header",
+      "kind": "custom",
+      "refersTo": "terminus",
+      "description": "Inner-page title on a 3px ink track that ends in a hollow terminus dot.",
+      "html": "<header class=\"ds-track-head\"><h1>Members</h1><p>members of the lab</p></header>",
+      "css": ".ds-track-head { position: relative; margin: 1rem 0 3rem; padding: 0 0 1.5rem; border-bottom: 3px solid var(--ink, #0a1a3f); } .ds-track-head::after { content: \"\"; position: absolute; right: 0; bottom: calc(-7px - 1.5px); box-sizing: border-box; width: 14px; height: 14px; border: 3px solid var(--ink, #0a1a3f); border-radius: 50%; background: #fff; } .ds-track-head h1 { margin: 0; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: clamp(2.5rem, 5vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--ink, #0a1a3f); } .ds-track-head p { margin: 0.75rem 0 0; font-family: var(--font-text, \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif); font-size: 1.125rem; color: var(--text-2, #36466b); }"
+    },
+    {
+      "name": "Full-Bleed Band",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "Ink band painted edge to edge with background-color plus a border-image fill outset of 100vmax; white lab name, Ink Haze university line.",
+      "html": "<div class=\"ds-band-frame\"><div class=\"ds-band\"><span>Natural Language Processing Lab</span><span>Sookmyung Women's University · Seoul</span></div></div>",
+      "css": ".ds-band-frame { overflow: clip; padding: 0 2rem; } .ds-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; min-height: 3.5rem; padding: 0.85rem 0; background-color: var(--ink, #0a1a3f); border-image: linear-gradient(var(--ink, #0a1a3f), var(--ink, #0a1a3f)) fill 0 / 0 / 0 100vmax; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.04em; } .ds-band span { color: #fff; } .ds-band span + span { color: var(--on-ink-2, #b9c7e8); }"
+    },
+    {
+      "name": "Member Portrait Card",
+      "kind": "card",
+      "refersTo": "portrait",
+      "description": "Members page student card: 4:5 portrait with 16px corners and a 1px mist border, name with a lighter inline Korean half (SUIT), then pill links. The photo zooms gently on hover.",
+      "html": "<div class=\"ds-member\"><div class=\"ds-member__photo\"><div class=\"ds-member__img\" role=\"img\" aria-label=\"Member photo\"></div></div><h3>Member Name <span>(한글)</span></h3><a class=\"ds-member__pill\" href=\"#\">Homepage</a></div>",
+      "css": ".ds-member { max-width: 15rem; } .ds-member__photo { overflow: hidden; border-radius: 16px; } .ds-member__img { width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--mist, #e7ecf6); border-radius: 16px; background: var(--wash, #f4f6fb); transition: transform 0.6s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-member:hover .ds-member__img { transform: scale(1.035); } .ds-member h3 { margin: 1rem 0 0; font-family: var(--font-display, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: var(--display-wdth, 112.5%); font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink, #0a1a3f); } .ds-member h3 span { font-family: var(--font-text, \"DM Sans\", \"Helvetica Neue\", Arial, sans-serif); font-stretch: 100%; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; color: var(--text-3, #56627f); } .ds-member__pill { display: inline-flex; margin-top: 0.9rem; padding: 0.35rem 0.75rem; border: 1.5px solid var(--mist, #e7ecf6); border-radius: 999px; color: var(--navy, #1e3f8f); font-family: var(--font-data, \"Archivo\", \"Helvetica Neue\", Arial, sans-serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .ds-member__pill:hover { border-color: var(--ink, #0a1a3f); background: var(--ink, #0a1a3f); color: #fff; } .ds-member__pill:focus-visible { outline: 3px solid var(--navy, #1e3f8f); outline-offset: 3px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Station Sign",
+    "overview": "The site reads like a sign for a research lab. The lab's name stands at signage scale on a white ground, with the lab's speech-bubble logo printed faintly behind its first letters, and a full-bleed ink band beneath it names the lab and the university. Navy does all the work: deep ink for text, fills and rules, royal navy for links and actions, and a light sky navy for hover marks. Nothing appears that a sign would not carry: no gradients, no glows, no elevation, and no photography outside the Members page.\n\nDensity is calm and puts wayfinding first. Wide Archivo headings, generous section spacing and hairline-ruled lists hold real papers, venues and dates. The research areas are six plain boxes: five named areas on a wash fill and an ink sixth that says the lab works across the whole of NLP. They list no papers, so they never go stale. The one device kept from the transit sign is the track: inner-page titles and publication years sit on a 3px ink rule that ends in a hollow terminus dot. Inner pages reuse the same parts: the text nav, a title on a track, and lists ruled in mist.\n\nThe system rejects the template academic homepage (bio paragraph, news table, publication dump) and the startup AI hero (gradient mesh, glowing network). Motion is one entrance on load, then the research boxes settle into place as they scroll into view; with reduced motion, the visitor sees the finished sign.",
+    "keyCharacteristics": [
+      "White ground and a navy-only palette; the two ink bands and the sixth research box are the only dark surfaces.",
+      "Three voices from two families: wide Archivo signs, DM Sans reads, and Archivo at normal or condensed width files short codes.",
+      "Research areas are boxes, not lists: wash panels in a three-column grid, title at the top and explanation settled at the bottom.",
+      "Tracks are straight 3px ink rules, and the only drawn circle is the terminus at a track's end.",
+      "Flat: the site layer draws no shadows at all.",
+      "One exponential ease-out drives every transform, and all motion is off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The White Ground Rule",
+        "body": "The page is always white. Dark mode is disabled (`enable_darkmode: false`) because the theme's dark mode follows the visitor's OS setting and would break the white ground. It stays off until the lab approves a designed dark variant. The ink bands and the sixth research box are the only dark surfaces. Each one redefines `--global-text-color` to white locally, because the gem colours `p`, `div`, `span` and `li` from that variable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy-Only Rule",
+        "body": "Every colour is a navy or a navy tint. A new state, box or badge takes a value from this family and never introduces a new hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Marks, Ink Writes Rule",
+        "body": "Sky draws and marks but never writes. Never set text in sky on white; if text ever sits on sky, it is ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Wide Archivo names and directs, DM Sans explains, and Archivo at normal or condensed width files short codes (venue abbreviations, dates, link chips and pills). Headings are wide Archivo, reading text is DM Sans, and short codes are always Archivo. Full citations stay in DM Sans. Korean text inside any of the three voices is set in SUIT.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide Display Rule",
+        "body": "Every rule that sets `var(--font-display)` also sets `font-stretch: var(--display-wdth)` (112.5%). Without it Archivo drops to its normal width and reads as the code voice instead of the sign.",
+        "section": "typography"
+      },
+      {
+        "name": "The 34rem Measure Rule",
+        "body": "Section introductions stop at 34rem. News text spans its column: the lab had the cap removed because it broke entries early. Research-box text is bounded by its box.",
+        "section": "typography"
+      },
+      {
+        "name": "The Signage Weight Rule",
+        "body": "Headings sit at 700 to 800 with negative tracking (-0.01em to -0.035em) and balanced wrapping. Uppercase is reserved for nav labels and dates.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full-Bleed Band Rule",
+        "body": "A band spans the viewport by combining `background-color` with `border-image: linear-gradient(c, c) fill 0 / 0 / 0 100vmax`. This paints one continuous fill with no seam and no horizontal scroll. The box-shadow bleed it replaced left a seam. The detector's cramped-padding finding on these bands is a recorded false positive: the text inset is the container gutter.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Track Rule",
+        "body": "Where content meets its header, only one track shows. When the content opens on its own track, as the year headings and the news list do, the page header drops its track and terminus.",
+        "section": "layout"
+      },
+      {
+        "name": "The Bottom Line Rule",
+        "body": "In a research box the title holds the top and the summary and detail sink to the bottom, so boxes in a row share one bottom edge of text however long each title runs.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sign Rule",
+        "body": "Signs are printed, not lifted. There are no shadows, no blur and no translucent surfaces. The one faint element is the logo printed behind the wordmark at 0.11 opacity. State shows through colour, scale and line weight.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Terminus Rule",
+        "body": "A drawn circle marks the end of a track. Apart from the gem's back-to-top button, nothing else the site draws is a circle; portraits are rounded 4:5 rectangles.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep the ground white and take every colour from the navy family: Station Ink, Royal Navy, Sky Line and their tints.",
+      "Do set `font-stretch: var(--display-wdth)` on every rule that uses `var(--font-display)`, so the wordmark, headings, nav and buttons stay wide.",
+      "Do end every structural track in a terminus, a hollow white circle ringed in ink and centred on the track's right end.",
+      "Do show research areas as wash boxes with the title at the top and the summary and detail at the bottom, and keep papers out of them so they never go stale.",
+      "Do paint full-bleed bands with `background-color` plus `border-image: linear-gradient(c, c) fill 0 / 0 / 0 100vmax`, and redefine `--global-text-color` inside any dark band or box.",
+      "Do cap section introductions at 34rem, and let news text span its column.",
+      "Do use cubic-bezier(0.16, 1, 0.3, 1) for transforms, and put every entrance and scroll settle inside `prefers-reduced-motion: no-preference` so that reduced motion shows the finished sign.",
+      "Do cancel the gem's layered `!important` Tailwind utilities (`.mt-5`, `.w-100`) with an opposing margin or a max-width, as `.lab-home { margin-top: -3rem }` does for `.mt-5`.",
+      "Do keep site styling in the site layer of `assets/css/main.scss` or in a page-local `<style>` block, because the repo's CI rejects `_sass/`, `_layouts/`, `_includes/` (other than `_includes/hook/`), `_scripts/`, `assets/tailwind/` and `tailwind.config.js`. When gem-owned markup needs a different shape, reshape it with a small page script that leaves the gem's markup working without it, as the publication title links do.",
+      "Do draw new site icons as inline SVG strokes in `currentColor`, like the arrows."
+    ],
+    "donts": [
+      "Don't re-enable dark mode without a dark design the lab has approved; the theme's dark mode follows the visitor's OS and breaks the white ground.",
+      "Don't make the nav translucent or blurred; it stays solid white so scrolled content never ghosts through it.",
+      "Don't number the research areas, give each its own colour, or attach papers to them; the boxes stay plain and alike.",
+      "Don't give the research boxes a hover state; nothing in them is interactive except the sixth box's link.",
+      "Don't bleed bands with box-shadow; it leaves a seam.",
+      "Don't hide or fade reading text behind an entrance or scroll animation. Motion settles the sign and the boxes; it never gates the content.",
+      "Don't set text in Sky Line on white; use ink on sky.",
+      "Don't stack a header track on top of content that opens with its own track.",
+      "Don't add shadows; the site layer draws no box-shadow, and member photos carry none.",
+      "Don't try to beat the gem's Tailwind utilities with an unlayered `!important`, because it loses."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Research areas shown on the home page, in display order, one box each.
+#
+#   title:   area name
+#   summary: one plain sentence
+#   detail:  one or two plain sentences with specifics
+
+areas:
+  - title: AI Agent & NLP Application
+    summary: AI agent frameworks and LLM-powered applications.
+    detail: We make agent reasoning lighter, and we test and evaluate whether agent frameworks actually work.
+
+  - title: Natural Language Evaluation
+    summary: Measuring the performance and quality of language data and language models.
+    detail: How well do LLMs understand context and follow instructions? We measure it, and we work on improving it.
+
+  - title: Data Management & Benchmark
+    summary: Building and cleaning high-quality training data, and developing benchmarks.
+    detail: We assess which data is worth using, select it by its value, and design benchmarks that verify what models can do.
+
+  - title: Information Retrieval & RAG
+    summary: Better retrieval models and retrieval-augmented generation (RAG).
+    detail: We improve retrievers themselves, transfer them across languages, and put them to work in RAG.
+
+  - title: Multilinguality & Translation
+    summary: Stronger AI in multilingual settings, and machine translation.
+    detail: We extend the abilities of English-centric language models to Korean and other languages.

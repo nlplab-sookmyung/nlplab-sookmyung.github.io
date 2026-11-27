@@ -1,0 +1,24 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-11-27T02:28:31.495Z",
+        "reason": "user decision: the redesign request names Montserrat from Google Fonts as the preferred typeface"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "_site/index.html"
+        ],
+        "createdAt": "2026-11-27T02:35:52.733Z",
+        "reason": "agent-verified false positive: .lab-band and .lab-contact paint full-bleed via border-image fill to the viewport edges; measured text inset is 15px at 390 and 185px at 1440"
+      }
+    ]
+  }
+}

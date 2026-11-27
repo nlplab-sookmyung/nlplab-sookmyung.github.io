@@ -1,0 +1,1162 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+/* ---------------------------------------------------------------------------
+   Local override of al_folio_core's assets/css/main.scss.
+   Everything down to "SMU-NLP site layer" is the gem's file, unchanged.
+   The site layer below it holds the lab's visual system for every page
+   (fonts, navy palette, route-strip nav, page headers, publication and news
+   lists, home page). Track drift with:
+     bundle exec al-folio upgrade overrides audit
+   --------------------------------------------------------------------------- */
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* ===========================================================================
+   SMU-NLP site layer
+   =========================================================================== */
+
+/* ---- Tokens --------------------------------------------------------------- */
+
+/* Korean text (names, the address) has no glyphs in Archivo or DM Sans, so it
+   gets SUIT instead of the system Gothic. unicode-range keeps the files from
+   loading on pages without Korean. */
+@each $weight, $file in (400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold") {
+  @font-face {
+    font-family: "SUIT";
+    src: url("../fonts/SUIT-ttf/SUIT-#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF;
+  }
+}
+
+
+:root {
+  --ink: #0a1a3f; /* deep navy: text, fills, track rules */
+  --navy: #1e3f8f; /* royal navy: links, hover, secondary fills */
+  --sky: #7f9cd9; /* light navy: tracks, markers */
+  --mist: #e7ecf6; /* tint: hairlines, quiet fills */
+  --wash: #f4f6fb; /* faint panel */
+  --text-2: #36466b; /* secondary text, 9.4:1 on white */
+  --text-3: #56627f; /* meta text, 6.2:1 on white */
+  --on-ink-2: #b9c7e8; /* secondary text on ink, 9.8:1 */
+
+  --font-display: "Archivo", "SUIT", "Helvetica Neue", Arial, sans-serif; /* set wide, see --display-wdth */
+  --font-text: "DM Sans", "SUIT", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "Archivo", "SUIT", "Helvetica Neue", Arial, sans-serif; /* normal or condensed width */
+  --display-wdth: 112.5%; /* Archivo width axis for headings and the wordmark */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 84px;
+  --track: 3px;
+
+  /* al-folio variables, mapped onto the lab palette */
+  --global-bg-color: #fff;
+  --global-text-color: var(--ink);
+  --global-text-color-light: var(--text-3);
+  --global-theme-color: var(--navy);
+  --global-hover-color: var(--ink);
+  --global-hover-text-color: #fff;
+  --global-divider-color: var(--mist);
+  --global-card-bg-color: #fff;
+  --global-highlight-color: var(--navy);
+  --global-back-to-top-bg-color: var(--ink);
+  --global-back-to-top-text-color: #fff;
+  --global-badge-color: var(--ink);
+  --global-badge-conference-color: var(--ink);
+  --global-badge-journal-color: var(--navy);
+  --global-badge-arxiv-color: #4d6cb3;
+  --global-periodical-color: var(--text-3);
+}
+
+/* ---- Browser surfaces ----------------------------------------------------- */
+
+html {
+  scrollbar-color: var(--sky) #fff;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input,
+textarea {
+  caret-color: var(--navy);
+}
+
+/* ---- Base type ------------------------------------------------------------ */
+
+body {
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: 0;
+}
+
+body.fixed-top-nav {
+  padding-top: var(--nav-h);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--navy);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+footer[role="contentinfo"] {
+  display: none !important;
+}
+
+/* ---- Navigation ------------------------------------------------------------ */
+
+#navbar.navbar {
+  min-height: var(--nav-h);
+  padding: 0 1rem;
+  opacity: 1;
+  /* solid: scrolled content never ghosts through the bar */
+  background: #fff;
+  border-bottom: 1px solid var(--mist);
+}
+
+#navbar > .container {
+  min-height: var(--nav-h);
+}
+
+/* Brand: the lab logo, on inner pages only (the gem's .navbar-brand link).
+   The home page carries the name in its own wordmark, so its bar is links alone. */
+#navbar .navbar-brand.title {
+  display: inline-block;
+  width: 223px;
+  height: 50px;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  background: url("../img/icon/smu_nlp_combined_snowflake.svg") left center / contain no-repeat;
+}
+
+body:has(.lab-home) #navbar .navbar-collapse {
+  justify-content: flex-end;
+}
+
+body:has(.lab-home) #navbar .navbar-toggler {
+  margin-left: auto;
+}
+
+#navbar .navbar-menu-list {
+  align-items: center;
+  gap: 0.25rem;
+}
+
+#navbar .navbar-nav .nav-item {
+  margin: 0;
+}
+
+#navbar.navbar-light .navbar-nav .nav-item .nav-link {
+  position: relative;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* underline: solid ink under the current page; drawn in sky on hover */
+#navbar.navbar-light .navbar-nav .nav-item .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.1rem;
+  height: var(--track);
+  background: var(--sky);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+#navbar.navbar-light .navbar-nav .nav-item .nav-link:hover {
+  color: var(--navy);
+}
+
+#navbar.navbar-light .navbar-nav .nav-item .nav-link:hover::after {
+  transform: none;
+}
+
+#navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#navbar.navbar-light .navbar-nav .nav-item.active > .nav-link::after {
+  background: var(--ink);
+  transform: none;
+}
+
+/* hamburger */
+#navbar .navbar-toggler .icon-bar {
+  background-color: var(--ink);
+}
+
+@media (max-width: 767.98px) {
+  #navbar .navbar-brand.title {
+    width: 196px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  #navbar.navbar-light .navbar-nav .nav-item .nav-link {
+    padding: 0.6rem 0.55rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+  }
+
+  #navbar.navbar-light .navbar-nav .nav-item .nav-link::after {
+    left: 0.55rem;
+    right: 0.55rem;
+  }
+}
+
+/* Collapsed menu on phones: a plain list */
+@media (max-width: 575.98px) {
+  #navbar.navbar {
+    padding: 0 16px;
+  }
+
+  #navbar .navbar-menu-list {
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 0 1.25rem;
+  }
+
+  #navbar .navbar-nav .nav-item {
+    width: 100%;
+  }
+
+  #navbar.navbar-light .navbar-nav .nav-item .nav-link {
+    display: inline-block;
+    padding: 0.85rem 0;
+    font-size: 1rem;
+  }
+
+  #navbar.navbar-light .navbar-nav .nav-item .nav-link::after {
+    left: 0;
+    right: 0;
+    bottom: 0.45rem;
+  }
+}
+
+/* Scroll progress and back-to-top */
+progress {
+  top: var(--nav-h);
+  height: var(--track);
+}
+
+progress::-webkit-progress-value {
+  background-color: var(--ink);
+}
+
+progress::-moz-progress-bar {
+  background-color: var(--ink);
+}
+
+#back-to-top {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+/* ---- Page header (inner pages) -------------------------------------------- */
+
+.post > .post-header {
+  position: relative;
+  margin: 1rem 0 3rem;
+  padding: 0 0 1.5rem;
+  border-bottom: var(--track) solid var(--ink);
+  text-align: left;
+}
+
+/* terminus dot at the end of the header track */
+.post > .post-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: calc(-7px - var(--track) / 2);
+  width: 14px;
+  height: 14px;
+  border: var(--track) solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.post > .post-header .post-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.post > .post-header .post-description {
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  color: var(--text-2);
+}
+
+.post > .post-header .post-description:empty {
+  display: none;
+}
+
+/* pages whose content opens with its own track (year headings, news list)
+   drop the header track so two rules never stack */
+.post:has(> article > .publications, > article > .news) > .post-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.post:has(> article > .publications, > article > .news) > .post-header::after {
+  display: none;
+}
+
+.post {
+  padding-bottom: 6rem;
+}
+
+/* ---- Publication list (Publications page) --------------------------------- */
+
+.publications {
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+}
+
+/* year headings sit on a track */
+div.publications h2.bibliography {
+  position: relative;
+  margin: 4rem 0 0.5rem;
+  padding: 0 0 0.75rem;
+  border: none;
+  border-bottom: var(--track) solid var(--ink);
+  background: none;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: var(--ink);
+  opacity: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+div.publications h2.bibliography:first-of-type {
+  margin-top: 0;
+}
+
+div.publications h2.bibliography::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: calc(-7px - var(--track) / 2);
+  width: 14px;
+  height: 14px;
+  border: var(--track) solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.publications ol.bibliography {
+  margin: 0;
+  padding: 0;
+}
+
+.publications ol.bibliography li {
+  margin: 0;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--mist);
+}
+
+/* One column: title, authors, then the venue line led by its abbreviation.
+   The gem's two columns are dissolved so the badge can join the venue line. */
+.publications ol.bibliography li .row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "author author"
+    "abbr period1"
+    ". period2"
+    "links links";
+  column-gap: 0.625rem;
+  row-gap: 0.25rem;
+  align-items: start;
+  margin: 0;
+}
+
+.publications ol.bibliography li .row > .col-sm-2.abbr {
+  grid-area: abbr;
+  width: auto;
+  max-width: none;
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
+
+.publications ol.bibliography li .row > .col-sm-8 {
+  display: contents;
+}
+
+.publications ol.bibliography li .abbr abbr {
+  display: block;
+  margin: 0.1rem 0 0;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-stretch: 87.5%;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: center;
+  cursor: default;
+}
+
+/* the gem colours badge text with !important; venues from _data/venues.yml
+   wrap the label in a <div> or <a> */
+.publications ol.bibliography li .abbr abbr,
+.publications ol.bibliography li .abbr abbr div,
+.publications ol.bibliography li .abbr abbr a {
+  color: #fff !important;
+}
+
+.publications ol.bibliography li .title {
+  grid-area: title;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* linked titles (set by the page script) carry a small arrow */
+.publications ol.bibliography li .title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.publications ol.bibliography li .title a::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.35em;
+  vertical-align: -0.05em;
+  background-color: var(--sky);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition:
+    background-color 0.2s ease,
+    transform 0.3s var(--ease-out-expo);
+}
+
+.publications ol.bibliography li .title a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.publications ol.bibliography li .title a:hover::after {
+  background-color: var(--navy);
+  transform: translate(2px, -2px);
+}
+
+.publications ol.bibliography li .author {
+  grid-area: author;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.publications ol.bibliography li .author > em {
+  border-bottom: none;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.publications ol.bibliography li .author a {
+  color: inherit;
+}
+
+.publications ol.bibliography li .periodical {
+  grid-area: period1;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.publications ol.bibliography li .periodical em {
+  font-style: normal;
+  color: var(--text-3);
+}
+
+.publications ol.bibliography li .periodical + .periodical {
+  grid-area: period2;
+}
+
+.publications ol.bibliography li .periodical:empty {
+  display: none;
+}
+
+.publications ol.bibliography li .links {
+  grid-area: links;
+}
+
+/* HTML and DOI buttons are folded into the title link; an empty row collapses */
+.publications ol.bibliography li .links a.btn.is-folded,
+.publications ol.bibliography li .links:not(:has(a.btn:not(.is-folded))) {
+  display: none;
+}
+
+.publications ol.bibliography li .links a.btn {
+  margin: 0.4rem 0.35rem 0 0;
+  padding: 0.2rem 0.6rem;
+  border: 1.5px solid var(--mist);
+  border-radius: 6px;
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  background: #fff;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+/* a deep link to an entry lands on a highlighted row */
+.publications ol.bibliography li:has(:target) {
+  background: var(--wash);
+  outline: 1rem solid var(--wash);
+}
+
+/* ---- News list (home + News page) ----------------------------------------- */
+
+.news .table-responsive {
+  max-height: none !important;
+}
+
+.news .table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.news .table tr {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--mist);
+}
+
+.news .table tr:first-child {
+  border-top: var(--track) solid var(--ink);
+}
+
+.news .table th,
+.news .table td {
+  border: none;
+  padding: 0;
+}
+
+.news .table th {
+  width: auto !important;
+  padding-top: 0.2rem;
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.news .table td {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.news .table td ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.news .table td li {
+  margin: 0.15rem 0;
+  color: var(--text-2);
+}
+
+.news .table td li::marker {
+  color: var(--sky);
+}
+
+.news .table td li strong {
+  color: var(--ink);
+}
+
+@media (max-width: 575.98px) {
+  .news .table tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===========================================================================
+   Home page
+   =========================================================================== */
+
+.lab-home {
+  --global-text-color: var(--ink);
+  /* cancel the gem's .mt-5 on the main container (a layered !important,
+     which an unlayered override cannot beat) */
+  margin-top: -3rem;
+}
+
+/* ---- Hero ------------------------------------------------------------------ */
+
+.lab-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: center;
+  gap: 2.5rem 4rem;
+  padding: clamp(3.5rem, 7vw, 5rem) 0;
+}
+
+/* the wordmark sizes itself to its column */
+.lab-hero__sign {
+  container-type: inline-size;
+}
+
+.lab-wordmark {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: clamp(3.25rem, 18.5cqi, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* the lab logo, faint, tucked behind the left of the wordmark. The SVG is a
+   navy outline, so it is used as a mask and painted in navy. */
+.lab-wordmark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  /* reach past the S only as far as the page gutter allows */
+  left: max(-0.3em, -12px);
+  width: 2.1em;
+  height: 2.1em;
+  transform: translateY(-48%);
+  background-color: var(--navy);
+  -webkit-mask: url("../img/icon/smu_nlp_icon_only.svg") center / contain no-repeat;
+  mask: url("../img/icon/smu_nlp_icon_only.svg") center / contain no-repeat;
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.lab-wordmark .lab-char {
+  display: inline-block;
+}
+
+.lab-intro p {
+  margin: 0 0 1.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.lab-exit {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    transform 0.35s var(--ease-out-expo);
+}
+
+.lab-exit span {
+  color: #fff;
+}
+
+.lab-exit__label {
+  padding: 1rem 1.375rem;
+}
+
+.lab-exit__icon {
+  display: grid;
+  place-items: center;
+  padding: 0 1.05rem;
+  background: var(--navy);
+  transition: background-color 0.25s ease;
+}
+
+.lab-exit svg,
+.lab-more svg {
+  display: block;
+  flex: none;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.lab-exit:hover {
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.lab-exit:hover .lab-exit__icon {
+  background: #2a52b0;
+}
+
+.lab-exit:hover svg {
+  transform: translateY(3px);
+}
+
+/* full-bleed navy band under the sign */
+.lab-band {
+  --global-text-color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  min-height: 3.5rem;
+  padding: 0.85rem 0;
+  background-color: var(--ink);
+  /* one continuous full-bleed fill (no seam, no horizontal scroll) */
+  border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / 0 / 0 100vmax;
+  clip-path: inset(0 -100vmax);
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lab-band span {
+  color: #fff;
+}
+
+.lab-band span + span {
+  color: var(--on-ink-2);
+}
+
+/* ---- Sections -------------------------------------------------------------- */
+
+.lab-section {
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+}
+
+.lab-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.lab-section__head--stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lab-section__head.lab-section__head--stack p {
+  flex: none;
+}
+
+.lab-research {
+  margin-top: clamp(3.5rem, 6vw, 4.5rem);
+}
+
+.lab-section__head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.lab-section__head p {
+  flex: 1 1 22rem;
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--text-2);
+}
+
+.lab-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.lab-more:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lab-more:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---- Research areas: five boxes, then the whole-of-NLP box ---------------- */
+
+.lab-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 17rem;
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  border-radius: 16px;
+  background: var(--wash);
+}
+
+.lab-area h3 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.375rem, 2.1vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lab-area__summary {
+  margin: auto 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.lab-area__detail {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* the sixth box: everything beyond the five */
+.lab-area--more {
+  --global-text-color: #fff;
+  justify-content: space-between;
+  background: var(--ink);
+}
+
+.lab-area--more p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.lab-area--more .lab-more {
+  align-self: flex-start;
+  margin-top: 2rem;
+  color: #fff;
+}
+
+.lab-area--more .lab-more:hover {
+  color: var(--on-ink-2);
+}
+
+.lab-area--more :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---- Contact: the closing band --------------------------------------------- */
+
+.lab-contact {
+  --global-text-color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: end;
+  gap: 1.5rem 4rem;
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  background-color: var(--ink);
+  border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / 0 / 0 100vmax;
+}
+
+.lab-contact h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.lab-contact p {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  color: var(--on-ink-2);
+}
+
+/* the address is shown as text to copy, not a link */
+.lab-contact .lab-contact__mail {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-wdth);
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.lab-contact :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---- Responsive ------------------------------------------------------------ */
+
+@media (min-width: 1200px) {
+  .lab-wordmark::before {
+    left: -0.3em;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lab-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lab-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+    padding: 4rem 0 2.5rem;
+  }
+
+  .lab-intro p {
+    max-width: 36rem;
+  }
+
+  .lab-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lab-intro p {
+    font-size: 1rem;
+  }
+
+  .lab-band {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.875rem;
+  }
+
+  .lab-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-area {
+    min-height: 0;
+  }
+
+  .lab-area h3 {
+    margin-bottom: 1rem;
+  }
+
+}
+
+/* ---- Motion ---------------------------------------------------------------- */
+/* One entrance for the sign, then the research boxes settle into place as
+   they scroll into view. Nothing a visitor needs to read is ever hidden. */
+
+@keyframes lab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+    filter: blur(8px);
+  }
+}
+
+@keyframes lab-wipe {
+  from {
+    clip-path: inset(0 calc(100% + 100vmax) 0 -100vmax);
+  }
+}
+
+@keyframes lab-mark {
+  from {
+    opacity: 0;
+    transform: translateY(-48%) scale(0.8) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-wordmark .lab-char {
+    animation: lab-rise 0.8s var(--ease-out-expo) both;
+    animation-delay: calc(80ms + var(--i) * 35ms);
+  }
+
+  .lab-wordmark::before {
+    animation: lab-mark 1.4s var(--ease-out-expo) 0.25s both;
+  }
+
+  .lab-band {
+    animation: lab-wipe 0.9s var(--ease-out-expo) 0.3s both;
+  }
+
+  .lab-area:nth-child(3n + 2) {
+    --col: 1;
+  }
+
+  .lab-area:nth-child(3n) {
+    --col: 2;
+  }
+
+  /* boxes stay readable throughout; they only settle into place */
+  .lab-motion .lab-area {
+    transform: translateY(2rem);
+  }
+
+  .lab-motion .lab-area.is-in {
+    transform: none;
+    transition: transform 1s var(--ease-out-expo);
+    transition-delay: calc(var(--col, 0) * 90ms);
+  }
+}
