@@ -262,6 +262,7 @@ Density is calm and puts wayfinding first. Wide Archivo headings, generous secti
 The system rejects the template academic homepage (bio paragraph, news table, publication dump) and the startup AI hero (gradient mesh, glowing network). Motion is one entrance on load, then the research boxes settle into place as they scroll into view; with reduced motion, the visitor sees the finished sign.
 
 **Key Characteristics:**
+
 - White ground and a navy-only palette; the two ink bands and the sixth research box are the only dark surfaces.
 - Three voices from two families: wide Archivo signs, DM Sans reads, and Archivo at normal or condensed width files short codes.
 - Research areas are boxes, not lists: wash panels in a three-column grid, title at the top and explanation settled at the bottom.
@@ -274,15 +275,19 @@ The system rejects the template academic homepage (bio paragraph, news table, pu
 A single navy family on white: one deep ink, one royal navy, one light sky, and a set of navy-tinted neutrals for rules, panels and secondary text.
 
 ### Primary
+
 - **Station Ink** (#0a1a3f): body text, headings, the wordmark, every track rule and terminus ring, the current page's nav underline, both full-bleed bands, the sixth research box, the Contact button, conference venue badges, the hover fill of link chips and pills, the scroll-progress bar, back-to-top, and the text-selection highlight. 17:1 on white.
 
 ### Secondary
+
 - **Royal Navy** (#1e3f8f): links, link chips and pill links, nav-link hover text, the hover colour of linked publication titles, the arrow cell of the Contact button, journal venue badges, the focus ring, and the faint logo behind the wordmark (painted at 0.11 opacity). 9.7:1 on white.
 
 ### Tertiary
+
 - **Sky Line** (#7f9cd9): the hover underline under nav links, the arrow after linked publication titles, news-list markers, and the scrollbar thumb. It is for graphics only. At 2.7:1 on white it never carries text; anything set on sky is ink (6.2:1).
 
 ### Neutral
+
 - **Ground White** (#ffffff): the only page background, the nav bar, the hollow fill of termini, and all text on ink.
 - **Mist** (#e7ecf6): 1px hairlines between list rows, the nav's bottom border, the 1.5px borders of link chips and pills, the 1px border on member portraits, and the rule above the professor's education list.
 - **Wash** (#f4f6fb): the fill of the five research boxes, the placeholder behind member portraits, and the faint panel that marks a publication reached by a deep link.
@@ -293,6 +298,7 @@ A single navy family on white: one deep ink, one royal navy, one light sky, and 
 Two one-off navies in the build are not tokens: a brighter royal (#2a52b0) fills the Contact button's arrow cell on hover, and the gem's arXiv badge colour (#4d6cb3) carries white text at 5.1:1.
 
 ### Named Rules
+
 **The White Ground Rule.** The page is always white. Dark mode is disabled (`enable_darkmode: false`) because the theme's dark mode follows the visitor's OS setting and would break the white ground. It stays off until the lab approves a designed dark variant. The ink bands and the sixth research box are the only dark surfaces. Each one redefines `--global-text-color` to white locally, because the gem colours `p`, `div`, `span` and `li` from that variable.
 
 **The Navy-Only Rule.** Every colour is a navy or a navy tint. A new state, box or badge takes a value from this family and never introduces a new hue.
@@ -308,6 +314,7 @@ Two one-off navies in the build are not tokens: a brighter royal (#2a52b0) fills
 **Character:** Wide Archivo at 700 to 800 with tight negative tracking is the signage voice for the wordmark, headings, nav and buttons; the extra width gives the lab's name the stance of a sign. DM Sans is the quiet reading voice beneath it. The same Archivo at normal width is the timetable voice for dates, link chips and pills, and condensed for venue codes, so signs and codes share one family. Both faces load in one Google Fonts request: Archivo across its full width (62 to 125) and weight (400 to 900) axes, and DM Sans 400 to 700 with optical sizing, plus a 400 italic.
 
 ### Hierarchy
+
 - **Display** (800, fluid from 3.25rem to 7.5rem, 0.9, -0.035em): the SMU-NLP wordmark only, kept on one line. It is sized by the width of its own column (18.5 container-inline units), not by the viewport.
 - **Headline** (800, fluid from 2.5rem to 3.75rem, 1, -0.03em): inner-page titles set on their track.
 - **Headline Contact** (800, fluid from 2.5rem to 4.5rem, 0.95, -0.035em): the home page's closing "Contact us" only.
@@ -336,6 +343,7 @@ Member names are written "English (한글)" and split in two: the English name t
 Korean glyphs never fall back to the system Gothic. Every stack names **SUIT** (self-hosted woff2 from `assets/fonts/SUIT-ttf/`, SIL OFL, weights 400 to 800) right after its Latin face, behind a Hangul-only `unicode-range`, so the files load only on pages that carry Korean text.
 
 ### Named Rules
+
 **The Three Voices Rule.** Wide Archivo names and directs, DM Sans explains, and Archivo at normal or condensed width files short codes (venue abbreviations, dates, link chips and pills). Headings are wide Archivo, reading text is DM Sans, and short codes are always Archivo. Full citations stay in DM Sans. Korean text inside any of the three voices is set in SUIT.
 
 **The Wide Display Rule.** Every rule that sets `var(--font-display)` also sets `font-stretch: var(--display-wdth)` (112.5%). Without it Archivo drops to its normal width and reads as the code voice instead of the sign.
@@ -357,6 +365,7 @@ Lists pair a gutter with content. A news row is an 8.5rem date column plus text,
 The Members page stacks its groups at a fluid 4rem to 6rem, each under a group title with 2rem below it. The professor's block puts a portrait column of up to 17rem beside the details, with a fluid 2rem to 4rem gap. Students fill a portrait grid that auto-fills columns at least 13.5rem wide, with gaps of 2.5rem between rows and 1.5rem between columns.
 
 Responsive behaviour:
+
 - From 1200px up, the faint logo behind the wordmark reaches its full distance to the left.
 - Below 992px, the research grid drops to two columns.
 - Below 768px:
@@ -372,6 +381,7 @@ Responsive behaviour:
 - Below 480px, the student grid holds two columns with gaps of 2rem and 1rem.
 
 ### Named Rules
+
 **The Full-Bleed Band Rule.** A band spans the viewport by combining `background-color` with `border-image: linear-gradient(c, c) fill 0 / 0 / 0 100vmax`. This paints one continuous fill with no seam and no horizontal scroll. The box-shadow bleed it replaced left a seam. The detector's cramped-padding finding on these bands is a recorded false positive: the text inset is the container gutter.
 
 **The One Track Rule.** Where content meets its header, only one track shows. When the content opens on its own track, as the year headings and the news list do, the page header drops its track and terminus.
@@ -383,6 +393,7 @@ Responsive behaviour:
 The system is flat. Depth is never expressed with shadow, and the site layer uses no `box-shadow` at all. Hierarchy comes from scale, weight, the value contrast of ink against white, the wash fill of the research boxes, and the ink bands. The nav bar is solid white with a 1px mist bottom border. It used to be translucent with a backdrop blur, which was dropped because scrolled content ghosted through it. Member portraits carry no shadow; a 1px mist border keeps the edge of white-backed photos.
 
 ### Named Rules
+
 **The Flat Sign Rule.** Signs are printed, not lifted. There are no shadows, no blur and no translucent surfaces. The one faint element is the logo printed behind the wordmark at 0.11 opacity. State shows through colour, scale and line weight.
 
 ## Shapes
@@ -396,6 +407,7 @@ Tracks are straight horizontal rules, 3px and ink. They run under inner-page tit
 ## Components
 
 ### Buttons
+
 - **Shape:** soft tickets with 8px corners on the Contact button, 6px corners on link chips, and fully rounded pills on the Members page.
 - **Primary (Contact button):** a two-part ticket and the site's signature action. An ink label cell ("Contact us", Title Small, padded 1rem by 1.375rem) is joined to a royal-navy arrow cell (padded 0 by 1.05rem) holding a down arrow, and the whole button is clipped to one shape. It sits in the hero and scrolls to the closing contact band, which shows the email address.
 - **Hover / Focus:** the Contact button lifts 2px, its arrow cell brightens to a lighter royal, and the down arrow slides 3px down. Every control gets a 3px royal-navy focus outline with a 3px offset and a 4px radius. On ink surfaces the outline turns white.
@@ -404,22 +416,26 @@ Tracks are straight horizontal rules, 3px and ink. They run under inner-page tit
 - **Arrow links:** "All publications" and "All news" are set in Action type in royal navy, followed by the inline arrow. On hover the text darkens to ink and the arrow slides 3px. In the sixth research box the link is white and turns Ink Haze on hover.
 
 ### Chips
+
 - **Style:** venue badges are small solid blocks of white condensed Archivo with 4px corners and padding of 0.15rem by 0.45rem. Each one leads its entry's venue line and never wraps.
 - **State:** ink for conferences, royal navy for journals. They carry no interaction.
 
 ### Cards / Containers
+
 - **Research boxes:** wash fill, 16px corners, no border, at least 17rem tall, padded 1.5rem to 2rem. The title in Title Area sits at the top; the summary (Body at 500 in ink) and the detail (Body Small in Slate Text) sit at the bottom. They carry no hover state, because nothing in them is interactive.
 - **The sixth box:** the same shape filled with ink. A white Statement ("Beyond these five, we work across the whole of natural language processing.") sits at the top and a white "All publications" arrow link at the bottom.
 - **Shadow Strategy:** none; see Elevation & Depth.
 - Lists elsewhere are uncontained: rows sit on hairlines rather than in cards.
 
 ### Navigation
+
 - **Text nav:** on the Members, Publications and News pages the lab logo sits at the left (223 by 50px, or 196 by 44px under 768px). The pages run along the right as plain uppercase links in Label Nav: About, Members, Publications, News. The bar is 84px tall, solid white, with a 1px mist bottom border.
 - **States:** the current page is set at 700 with a 3px ink underline. Other links turn royal navy on hover while a 3px sky underline draws in from the left.
 - **Mobile:** on phones the links collapse behind the gem's hamburger, drawn in ink, into a plain list of full-width rows at 1rem, with the underline under the label.
 - The scroll-progress bar is a 3px ink track directly under the bar, and back-to-top is an ink circle. The home page shows no logo in the bar at all: its wordmark already names the lab, so the links (and the phone menu button) sit alone at the right.
 
 ### Hero Sign (signature)
+
 - The SMU-NLP wordmark is set in Display inside its own size container, so it fills its column at every width and stays on one line.
 - The lab's speech-bubble logo (`assets/img/icon/smu_nlp_icon_only.svg`) sits behind the left side of the wordmark. It is drawn as a mask painted royal navy at 0.11 opacity, 2.1em square and centred vertically on the letters. It reaches left by the smaller of 0.3em and 12px so it never passes the page gutter, and by the full 0.3em from 1200px up.
 - Beside the wordmark, the intro (Lead) sits above the Contact button.
@@ -430,36 +446,43 @@ Tracks are straight horizontal rules, 3px and ink. They run under inner-page tit
 - Everything settles in about 1.7s, all on cubic-bezier(0.16, 1, 0.3, 1).
 
 ### Research Areas (signature)
+
 - Five boxes, one per area, come from `_data/research.yml` (title, summary, detail), followed by the ink sixth box. The areas are not numbered, are all the same wash, and list no papers.
 - On scroll, the page script sets `html.lab-motion` (only when IntersectionObserver exists and reduced motion is not requested). Each box starts 2rem low and settles to rest over 1s once it enters the viewport, staggered by its column in the three-column grid at 0, 90 and 180ms. Boxes are never hidden or faded.
 
 ### Publication Entry (signature)
+
 - Each entry reads top to bottom: the title in Title Small; the authors in Slate Text, with the lab member in roman 700 ink; then the venue line, led by its abbreviation badge and followed by the periodical in Meta Navy-Grey.
 - A small script in `_pages/publications.md` links each title to the entry's HTML link, falling back to its DOI, opening in a new tab. A linked title carries a small up-right arrow mask in sky; on hover the title turns royal navy and underlines, and the arrow turns royal navy and nudges 2px up and to the right.
 - The script then folds the HTML and DOI buttons away, and a links row left empty collapses. Without the script, those buttons show as link chips under the entry. This is a script because the entry layout belongs to the gem and this repo's CI forbids a local `_layouts/` override.
 - An entry reached by a deep link sits on a Wash panel.
 
 ### Bands
+
 - **Hero band:** full-bleed ink, at least 3.5rem tall, set in Label Band. The lab name sits at the left in white and the university at the right in Ink Haze; on phones the two lines stack.
 - **Contact band:** the home page's closing section and the target of the hero's Contact button. It is full-bleed ink with fluid padding from 3.5rem to 5.5rem, and it sets the large white "Contact us" headline beside a Body Large prompt in Ink Haze. The email address is set as plain text, deliberately not a link and with no arrow: large white wide Archivo, fluid from 1.25rem to 2rem, for visitors to copy.
 
 ### Track Header and Lists
+
 - **Inner-page header:** the page title sits on a 3px ink track, with a terminus at its right end and 3rem of space above the content.
 - **Publication list:** year headings (Title Year on a 3px ink track with a terminus) head each group of entries.
 - **News list:** a 3px ink track runs across the top, followed by hairline-ruled rows of a Data Date and Body text. Sub-item markers are sky.
 
 ### Members
+
 - **Professor:** a 4:5 portrait beside the name with the Korean name inline ("Hyeonseok Moon (문현석)"), the role in Slate Text with the title in ink, the address, the education lines as a plain list under a mist rule (0.9375rem at a 1.8 line height, the source's leading hyphens dropped), and pill links for Email, LinkedIn and Google Scholar. The profile text is Archivo at normal width.
 - **Students:** a grid of 4:5 portraits, each with the name below it and then pill links. On hover the photo zooms gently to 1.035 over 0.6s inside its rounded frame.
 - **Portraits:** 16px corners, a 1px mist border, a wash fill behind the image, cropped to cover. They carry no shadow.
 
 ### Icons
+
 - The site draws its own icons as inline SVG on a 24-unit viewBox with a 2.25 stroke and round caps and joins, at 18px, coloured by `currentColor`: a right arrow on onward links and a down arrow on the Contact button. Linked publication titles carry an up-right arrow in the same style at a 2.5 stroke, applied as a CSS mask so it can take sky.
 - The marks on Members pills come from the gem's icon fonts and always sit beside a text label.
 
 ## Do's and Don'ts
 
 ### Do:
+
 - **Do** keep the ground white and take every colour from the navy family: Station Ink, Royal Navy, Sky Line and their tints.
 - **Do** set `font-stretch: var(--display-wdth)` on every rule that uses `var(--font-display)`, so the wordmark, headings, nav and buttons stay wide.
 - **Do** end every structural track in a terminus, a hollow white circle ringed in ink and centred on the track's right end.
@@ -472,6 +495,7 @@ Tracks are straight horizontal rules, 3px and ink. They run under inner-page tit
 - **Do** draw new site icons as inline SVG strokes in `currentColor`, like the arrows.
 
 ### Don't:
+
 - **Don't** re-enable dark mode without a dark design the lab has approved; the theme's dark mode follows the visitor's OS and breaks the white ground.
 - **Don't** make the nav translucent or blurred; it stays solid white so scrolled content never ghosts through it.
 - **Don't** number the research areas, give each its own colour, or attach papers to them; the boxes stay plain and alike.
